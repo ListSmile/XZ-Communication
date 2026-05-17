@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet *)",
+      "Bash(powershell -NoProfile -Command '[System.Reflection.Assembly]::LoadFrom\\('\\\\''C:/Users/LISITE/.nuget/packages/libplctag/1.5.2/lib/netstandard2.0/libplctag.dll'\\\\''\\).GetExportedTypes\\(\\) | Where-Object { -not $_.IsNested } | Select-Object FullName')",
+      "Bash(powershell -NoProfile -Command '\\([System.Reflection.Assembly]::LoadFrom\\('\\\\''C:/Users/LISITE/.nuget/packages/libplctag/1.5.2/lib/netstandard2.0/libplctag.dll'\\\\''\\).GetType\\('\\\\''libplctag.Tag'\\\\''\\)\\).GetMethods\\(\\) | Where-Object { -not $_.IsSpecialName } | Select-Object -Unique Name | Sort-Object Name')",
+      "Bash(powershell -NoProfile -Command \"[System.Reflection.Assembly]::LoadFrom\\('C:/Users/LISITE/.nuget/packages/libplctag/1.5.2/lib/netstandard2.0/libplctag.dll'\\).GetType\\('libplctag.PlcType'\\).GetEnumNames\\(\\) -join ','\")",
+      "Bash(powershell -NoProfile -Command '\\([System.Reflection.Assembly]::LoadFrom\\('\\\\''C:/Users/LISITE/.nuget/packages/libplctag/1.5.2/lib/netstandard2.0/libplctag.dll'\\\\''\\).GetType\\('\\\\''libplctag.Tag'\\\\''\\)\\).GetProperties\\(\\) | Select-Object @{N='\\\\''P'\\\\'';E={$_.Name + '\\\\'': '\\\\'' + $_.PropertyType.Name}}')",
+      "Bash(powershell -NoProfile -Command '\\([System.Reflection.Assembly]::LoadFrom\\('\\\\''C:/Users/LISITE/.nuget/packages/libplctag/1.5.2/lib/netstandard2.0/libplctag.dll'\\\\''\\).GetType\\('\\\\''libplctag.Tag'\\\\''\\)\\).GetMethods\\(\\) | Where-Object { $_.Name -eq '\\\\''InitializeAsync'\\\\'' -or $_.Name -eq '\\\\''ReadAsync'\\\\'' -or $_.Name -eq '\\\\''WriteAsync'\\\\'' } | ForEach-Object { $_.Name + '\\\\''\\('\\\\'' + \\(\\($_.GetParameters\\(\\) | ForEach-Object { $_.ParameterType.Name }\\) -join '\\\\'','\\\\''\\) + '\\\\''\\)'\\\\'' }')"
+    ]
+  }
+}

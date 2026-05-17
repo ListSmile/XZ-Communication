@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\XZCommunication.Abstractions\XZCommunication.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\XZCommunication.Core\XZCommunication.Core.csproj" />
+    <ProjectReference Include="..\..\src\XZCommunication.Modbus\XZCommunication.Modbus.csproj" />
+    <ProjectReference Include="..\..\src\XZCommunication.Wpf\XZCommunication.Wpf.csproj" />
+    <ProjectReference Include="..\..\src\XZCommunication.Extensions.Autofac\XZCommunication.Extensions.Autofac.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+</Project>

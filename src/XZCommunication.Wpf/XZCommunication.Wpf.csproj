@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <XzNoUiDependency>false</XzNoUiDependency>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\XZCommunication.Abstractions\XZCommunication.Abstractions.csproj" />
+    <ProjectReference Include="..\XZCommunication.Core\XZCommunication.Core.csproj" />
+  </ItemGroup>
+
+</Project>

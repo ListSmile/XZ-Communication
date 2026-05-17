@@ -1,0 +1,40 @@
+<Project>
+
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)..'))" />
+
+  <PropertyGroup>
+    <XzNoUiDependency Condition=" '$(XzNoUiDependency)' == '' ">true</XzNoUiDependency>
+  </PropertyGroup>
+
+  <Target Name="XzEnforceNoUiDependency"
+          BeforeTargets="CoreCompile"
+          Condition=" '$(XzNoUiDependency)' == 'true' ">
+
+    <ItemGroup>
+      <_XzForbiddenAssemblyRef Include="@(ReferencePath)"
+        Condition="
+          '%(ReferencePath.Filename)' == 'System.Windows.Forms' OR
+          '%(ReferencePath.Filename)' == 'System.Windows.Forms.Primitives' OR
+          '%(ReferencePath.Filename)' == 'System.Windows.Forms.Design' OR
+          '%(ReferencePath.Filename)' == 'PresentationFramework' OR
+          '%(ReferencePath.Filename)' == 'PresentationCore' OR
+          '%(ReferencePath.Filename)' == 'WindowsBase' OR
+          '%(ReferencePath.Filename)' == 'System.Xaml' " />
+
+      <_XzForbiddenProjectRef Include="@(ProjectReference)"
+        Condition="
+          $([System.String]::Copy('%(ProjectReference.Filename)').EndsWith('.WinForms')) OR
+          $([System.String]::Copy('%(ProjectReference.Filename)').EndsWith('.Wpf')) " />
+    </ItemGroup>
+
+    <Error
+      Condition=" '@(_XzForbiddenAssemblyRef)' != '' "
+      Text="违反零 UI 依赖红线 [$(MSBuildProjectName)]: 检测到引用 UI 程序集 @(_XzForbiddenAssemblyRef->'%(Filename)', ', ')。通讯包必须保持零 UI 依赖。若该项目确实需要 UI 引用, 在 csproj 中显式设置 &lt;XzNoUiDependency&gt;false&lt;/XzNoUiDependency&gt;。" />
+
+    <Error
+      Condition=" '@(_XzForbiddenProjectRef)' != '' "
+      Text="违反零 UI 依赖红线 [$(MSBuildProjectName)]: 检测到引用 UI 项目 @(_XzForbiddenProjectRef->'%(Filename)', ', ')。通讯包不可引用 *.WinForms 或 *.Wpf 项目。" />
+
+  </Target>
+
+</Project>
